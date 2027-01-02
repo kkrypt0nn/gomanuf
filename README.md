@@ -21,10 +21,14 @@ import (
 )
 
 func main() {
-	manuf, _ := gomanuf.Search("C4:A8:1D:73:D7:8C")
+	// Offline lookup using bundled manuf.txt
+	manuf, _ := gomanuf.Lookup("C4:A8:1D:73:D7:8C")
 	fmt.Println(manuf)
-}
 
+	// Online lookup using latest manuf.txt from github.com/kkrypt0nn/manuf
+	onlineManuf, _ := gomanuf.LookupOnline("C4:A8:1D:73:D7:8C")
+	fmt.Println(onlineManuf)
+}
 ```
 
 ## License
